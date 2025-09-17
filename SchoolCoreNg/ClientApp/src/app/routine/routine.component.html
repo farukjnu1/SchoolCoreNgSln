@@ -1,0 +1,146 @@
+<div *ngIf="isList">
+    <h2 id="tableLabel">Routine of All Classes</h2>
+    <!--<a href="javascript:void(0)" (click)="addNew();">Add New</a>-->
+    <p *ngIf="!classes"><em>Loading...</em></p>
+    <table class="table table-striped" aria-labelledby="tableLabel" *ngIf="classes">
+        <thead>
+            <tr>
+                <th>Class</th>
+                <th>#</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of classes">
+                <td>{{ item.className }}</td>
+                <td><a href="javascript:void(0)" (click)="getRoutine(item);">Routine</a></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div *ngIf="!isList">
+    <a href="javascript:void(0)" (click)="goToList();">Go To Class List</a><br />
+    <h2>Routine of Class {{className}}</h2>
+    <table class="table table-striped table-bordered table-condensed" *ngIf="isListRoutine">
+        <tr>
+            <th style="text-align:center">#</th>
+            <th style="text-align:center" *ngFor="let item of saturedayPeriods">{{item.periodName}}</th>
+        </tr>
+        <tr>
+            <th>{{ saturedayPeriods.length > 0 ? saturedayPeriods[0].weekDay : '' }}</th>
+            <td *ngFor="let item of saturedayPeriods">
+                <ul>
+                    <li><strong>Course: </strong> {{item.courseName}}</li>
+                    <li><strong>Teacher: </strong> {{item.teacherName}}</li>
+                    <li>
+                        <a href="javascript:void(0);" (click)="setRoutine(item);">Set</a> | 
+                        <a href="javascript:void(0);" (click)="removeRoutine(item);">Remove</a>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <th>{{ sundayPeriods.length > 0 ? sundayPeriods[0].weekDay : '' }}</th>
+            <td *ngFor="let item of sundayPeriods">
+                <ul>
+                    <li><strong>Course: </strong> {{item.courseName}}</li>
+                    <li><strong>Teacher: </strong> {{item.teacherName}}</li>
+                    <li>
+                        <a href="javascript:void(0);" (click)="setRoutine(item);">Set</a> |
+                        <a href="javascript:void(0);" (click)="removeRoutine(item);">Remove</a>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <th>{{ mondayPeriods.length > 0 ? mondayPeriods[0].weekDay : '' }}</th>
+            <td *ngFor="let item of mondayPeriods">
+                <ul>
+                    <li><strong>Course: </strong> {{item.courseName}}</li>
+                    <li><strong>Teacher: </strong> {{item.teacherName}}</li>
+                    <li>
+                        <a href="javascript:void(0);" (click)="setRoutine(item);">Set</a> |
+                        <a href="javascript:void(0);" (click)="removeRoutine(item);">Remove</a>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <th>{{ tuesdayPeriods.length > 0 ? tuesdayPeriods[0].weekDay : '' }}</th>
+            <td *ngFor="let item of tuesdayPeriods">
+                <ul>
+                    <li><strong>Course: </strong> {{item.courseName}}</li>
+                    <li><strong>Teacher: </strong> {{item.teacherName}}</li>
+                    <li>
+                        <a href="javascript:void(0);" (click)="setRoutine(item);">Set</a> |
+                        <a href="javascript:void(0);" (click)="removeRoutine(item);">Remove</a>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <th>{{ wednesdayPeriods.length > 0 ? wednesdayPeriods[0].weekDay : '' }}</th>
+            <td *ngFor="let item of wednesdayPeriods">
+                <ul>
+                    <li><strong>Course: </strong> {{item.courseName}}</li>
+                    <li><strong>Teacher: </strong> {{item.teacherName}}</li>
+                    <li>
+                        <a href="javascript:void(0);" (click)="setRoutine(item);">Set</a> |
+                        <a href="javascript:void(0);" (click)="removeRoutine(item);">Remove</a>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <th>{{ thursdayPeriods.length > 0 ? thursdayPeriods[0].weekDay : '' }}</th>
+            <td *ngFor="let item of thursdayPeriods">
+                <ul>
+                    <li><strong>Course: </strong> {{item.courseName}}</li>
+                    <li><strong>Teacher: </strong> {{item.teacherName}}</li>
+                    <li>
+                        <a href="javascript:void(0);" (click)="setRoutine(item);">Set</a> |
+                        <a href="javascript:void(0);" (click)="removeRoutine(item);">Remove</a>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+    <div *ngIf="!isListRoutine">
+        <a href="javascript:void(0)" (click)="goToListRoutine();">Go To Routine</a>
+        <br />
+        <table>
+            <tr>
+                <td><strong>Day: </strong></td>
+                <td>{{routine.weekDay}}</td>
+            </tr>
+            <tr>
+                <td><strong>Period: </strong></td>
+                <td>{{routine.periodName}}</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Course: </strong>
+                </td>
+                <td>
+                    <select [(ngModel)]="routine.courseId">
+                        <option *ngFor="let item of listCourse" value={{item.courseId}}>{{item.courseName}}</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Teacher: </strong></td>
+                <td>
+                    <select [(ngModel)]="routine.teacherId">
+                        <option *ngFor="let item of listTeacher" value={{item.teacherId}}>{{item.teacherName}}</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button type="button" (click)="save();">{{routine.routineId === 0 ? 'Save' : 'Update'}}</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
